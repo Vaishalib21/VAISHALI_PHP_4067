@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHP Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            width: 100%;
+            font-family: Georgia, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            margin: 0;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+            background: #F8F8F8;
+            color: black;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100%;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .hero img {
+            width: 150px;
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .hero .cta-button {
+            background: #2c3e50;
+            color: white;
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .hero .cta-button:hover {
+            background: #1a252f;
+        }
+
+        .features {
+            display: flex;
+            justify-content: space-around;
+            padding: 40px 20px;
+            background: #ffffff;
+            width: 100%;
+            box-sizing: border-box;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            text-align: center;
+            width: 30%;
+            min-width: 250px;
+            box-sizing: border-box;
+        }
+
+        .feature img {
+            width: 80px;
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #2c3e50;
+            color: white;
+            width: 100%;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>PHP</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="programs.html">Programs</a></li>    
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+    <img src="https://cdn-icons-png.flaticon.com/128/919/919830.png" alt="PHP Logo">
+    <h2>Welcome to the World of PHP Programming</h2>
+    <p>Learn the power of Server-Side Scripting with PHP - Fast, Flexible, and Powerful.</p>
+    <a href="programs.html">
+    <button class="cta-button">Get Started</button></a>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="feature">
+        <img src="https://cdn-icons-png.flaticon.com/128/2103/2103658.png" alt="Dynamic Websites">
+        <h3>Dynamic Websites</h3>
+        <p>PHP enables you to create interactive and dynamic web applications with ease.</p>
+            </div>
+            <div class="feature">
+        <img src="https://cdn-icons-png.flaticon.com/128/2921/2921222.png" alt="Database Connectivity">
+        <h3>Database Connectivity</h3>
+        <p>PHP seamlessly connects with MySQL and other databases to store and retrieve data efficiently.</p>
+            </div>
+            <div class="feature">
+        <img src="https://cdn-icons-png.flaticon.com/128/1828/1828911.png" alt="Open Source">
+        <h3>Open Source</h3>
+        <p>PHP is free, open-source, and supported by a large global community of developers.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Created by Vaishali Bansal | BCA 5 Sem. | Roll No: 4067/23</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programs</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            font-family: Georgia, serif;
+            background-color: #f4f4f4;
+            min-height: 100vh;
+            padding-top: 80px;
+            box-sizing: border-box;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            box-sizing: border-box;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            margin: 0;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .container {
+            display: flex;
+            flex-grow: 1;
+            margin-top: 0px;
+        }
+
+        .sidebar {
+            width: 200px;
+            background: #ecf0f1;
+            color: black;
+            padding: 20px;
+            height: 85vh;
+            overflow-y: auto;
+            margin-top: 40px;
+            left: 0;
+            z-index: 999;
+            border-top: 2px solid #34495e;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-top: 0px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .sidebar > ul > li {
+            list-style-type: none;
+            padding: 12px 10px;
+            margin: 10px 0;
+            border-bottom: 1px solid #34495e;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            border-radius: 5px;
+            display:flex;
+            align-items:center;
+          }
+
+         .sidebar > ul > li:hover {
+            background-color: #2c3e50; /* Change this to any color you like */
+            color: white;
+            transform: translateX(5px); /* Subtle shift effect */
+         }
+
+         .sidebar > ul > li:hover img {
+            filter: brightness(0) invert(1);
+          }
+        
+         .sidebar ul .sub-menu {
+            padding-left:30px;
+         }
+
+        .sidebar ul .sub-menu li {
+            list-style-type:circle;
+            margin-top:5px;
+            margin-bottom:5px;
+            cursor:pointer;
+         }
+
+        .sidebar ul li a {
+            color: black;
+            text-decoration: none;
+            display: block;
+        }
+
+        .sidebar ul li a:hover {
+            background: #1a252f;
+            padding-left: 10px;
+            color:white;        
+            border-radius: 5px;
+        }
+
+        .sub-menu {
+            display: none;
+            padding-left: 30px;
+        }
+
+        .sub-menu.active {
+            display: block;
+        }
+
+        .content {
+            margin-left: 0px;
+            padding: 30px 50px;
+            flex-grow: 1;
+            margin-top:20px;
+        }
+
+        .query-section {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #2c3e50;
+            margin-bottom: 20px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+         }
+
+        .query-section h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+         }
+
+        .query-section p {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.6;
+            word-spacing: 2px;
+            letter-spacing: 1px;
+        }
+
+        pre {
+             background-color: #eef;
+             padding: 10px 10px;
+             margin: 10px 0px;
+             border-left: 4px solid #2c3e50;
+             white-space: pre-wrap;
+             word-wrap: break-word;
+             font-family: 'Courier New', monospace;
+             font-size: 14px;
+             margin-top: 10px;
+             border-radius: 5px;
+             overflow-x: auto;
+         }
+
+        footer {
+            text-align: center;
+            padding: 5px;
+            background: #2c3e50;
+            color: white;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .fullscreen {
+            position: fixed;
+            top: 80px; /* To account for the fixed header */
+            left: 0;
+            width: 100%;
+            height: calc(100vh - 80px);
+            background: #f4f4f4;
+            z-index: 10;
+            overflow: auto;
+        }
+
+        #table-of-contents ul li a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        #table-of-contents ul li a:hover {
+            color: #2980b9;
+            text-decoration: none;
+        }
+
+       .back-btn {
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: background-color 0.3s ease;
+        }
+
+       .back-btn:hover {
+            background-color: #34495e;
+        }
+    </style>
+<script>
+        
+            function toggleSubmenu(id) {
+            var submenu = document.getElementById(id);
+            submenu.classList.toggle("active");
+          }
+  
+            function showContent(sectionId) {
+            var sections = document.querySelectorAll('.query-section');
+            sections.forEach(function(section) {
+                section.style.display = 'none';
+            });
+
+            var selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.style.display = 'block';
+            }
+        }
+
+            document.addEventListener("DOMContentLoaded", function() {
+            var sections = document.querySelectorAll('.query-section');
+            sections.forEach(function(section) {
+                section.style.display = 'none';
+            });
+                showContent('welcome-section');
+        });
+    </script>
+</head>
+
+<body>
+    <header>
+        <h1>PHP</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="programs.html">Programs</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <div class="sidebar">
+            <h2>Index</h2>
+            <ul>
+                <li onclick="showContent('table-of-contents1')" class="menu-item" style="display: flex; align-items: center;">        
+                <img src="https://cdn.iconscout.com/icon/premium/png-512-thumb/ddl-4874266-4052978.png?f=webp&w=256"  style="width: 20px; height: 20px; margin-left: -9px; margin-right:16px; vertical-align:middle;">
+                Basic Program
+                </li>
+         
+                <li onclick="showContent('table-of-contents2')" class="menu-item" style="display: flex; align-items: center;">        
+                <img src="https://cdn.iconscout.com/icon/premium/png-512-thumb/configuration-4874256-4052968.png?f=webp&w=256"  style="width: 20px; height: 20px; margin-left: -9px; margin-right:16px; vertical-align:middle;">
+                Loops
+                </li>
+
+                <li onclick="showContent('table-of-contents3')" class="menu-item" style="display: flex; align-items: center;">        
+                <img src="https://cdn.iconscout.com/icon/premium/png-512-thumb/durability-4874272-4052984.png?f=webp&w=256"  style="width: 20px; height: 20px; margin-left: -9px; margin-right:16px; vertical-align:middle;">
+                Functions
+                </li>
+               
+                <li onclick="showContent('table-of-contents4')" class="menu-item" style="display: flex; align-items: center;">        
+                <img src="https://cdn.iconscout.com/icon/premium/png-512-thumb/constraint-4874258-4052970.png?f=webp&w=256"  style="width: 20px; height: 20px; margin-left: -9px; margin-right:16px; vertical-align:middle;">
+                Strings
+                </li>
+
+                <li onclick="showContent('table-of-contents5')" class="menu-item" style="display: flex; align-items: center;">        
+                <img src="https://cdn.iconscout.com/icon/premium/png-512-thumb/create-4874260-4052972.png?f=webp&w=256"  style="width: 20px; height: 20px; margin-left: -9px; margin-right:16px; vertical-align:middle;">
+                Arrays
+                </li>
+
+                <li onclick="showContent('table-of-contents6')" class="menu-item" style="display: flex; align-items: center;">        
+                <img src="https://cdn.iconscout.com/icon/premium/png-512-thumb/dbms-4874265-4052977.png?f=webp&w=256"  style="width: 20px; height: 20px; margin-left: -9px; margin-right:16px; vertical-align:middle;">
+                Form Handling
+                </li>
+
+                <li onclick="showContent('table-of-contents7')" class="menu-item" style="display: flex; align-items: center;">        
+                <img src="https://cdn.iconscout.com/icon/premium/png-512-thumb/select-4874222-4053019.png?f=webp&w=256"  style="width: 20px; height: 20px; margin-left: -9px; margin-right:16px; vertical-align:middle;">
+                File Handling
+                </li>
+
+                <li onclick="showContent('table-of-contents8')" class="menu-item" style="display: flex; align-items: center;">        
+                <img src="https://cdn.iconscout.com/icon/premium/png-512-thumb/select-4874222-4053019.png?f=webp&w=256"  style="width: 20px; height: 20px; margin-left: -9px; margin-right:16px; vertical-align:middle;">
+                Session & Cookies
+                </li>
+
+            </ul>
+        </div>
+
+        <div class="content">
+
+<div id="welcome-section" class="query-section" style="top: 180px; left: 450px; width: 100%; height: 500px;">
+    <h2>PHP Reference Guide</h2>
+    <p>This section is your complete guide to PHP concepts and programs..</p>
+    <p>Explore the fundamental building blocks of PHP - from syntax and variables to functions, arrays, and form handling.</p>
+<p>Learn how each concept helps you build dynamic, data-driven, and interactive web applications using PHP.</p>
+</div>
+
+<div class="query-section" id="table-of-contents1">
+    <h3>Basic Programs:</h3>
+    <ul style="line-height: 1.8; list-style-type: none; padding-left: 0;">
+        <li><a href="#" onclick="showContent('1')">1. Write a program in PHP to subtract two numbers.</a></li>
+        <li><a href="#" onclick="showContent('2')">2. Write a program in PHP to find the Area of rectangle.</a></li>
+        <li><a href="#" onclick="showContent('3')">3. Write a program in PHP to compute the Simple Interest.</a></li>
+        <li><a href="#" onclick="showContent('4')">4. Write a program in PHP to convert the Temperature from Celsius to Fahrenheit.</a></li>
+        <li><a href="#" onclick="showContent('5')">5. Write a program in PHP to convert days into years</a></li>
+        <li><a href="#" onclick="showContent('6')">6. Write a program in PHP to swap two numbers without using the third variable.</a></li>
+        <li><a href="#" onclick="showContent('7')">7. Write a program in PHP to check whether the number is even or odd.</a></li>
+        <li><a href="#" onclick="showContent('8')">8. Write a program in PHP to find the biggest of three numbers.</a></li>
+        <li><a href="#" onclick="showContent('9')">9. Write a program in PHP to find the smallest of three numbers.</a></li>
+        <li><a href="#" onclick="showContent('10')">10. Write a program in PHP to shows the sum of digits of 12345.</a></li>
+    </ul>
+</div>
+
+<div class="query-section" id="table-of-contents2">
+    <h3>Loops:</h3>
+    <ul style="line-height: 1.8; list-style-type: none; padding-left: 0;">
+        <li><a href="#" onclick="showContent('single1')">1. Write a program in PHP to list the first 15 prime numbers.</a></li>
+        <li><a href="#" onclick="showContent('single2')">2. Write a program in PHP to print the table of a given number.</a></li>
+        <li><a href="#" onclick="showContent('single3')">3. Write a program in PHP to generate Ten Random Numbers between 10 and 100.</a></li>
+        <li><a href="#" onclick="showContent('single4')">4. Write a program in PHP to print factorial of a given number.</a></li>
+        <li><a href="#" onclick="showContent('single5')">5. Write a program in PHP to print the first 12 numbers of a Fibonacci series.</a></li>
+        <li><a href="#" onclick="showContent('single6')">6. Write a program in PHP to check whether a given number is Armstrong or not.</a></li>
+        <li><a href="#" onclick="showContent('single7')">7. Write a program in PHP to print alphabet triangle given below:</a></li>
+        <li><a href="#" onclick="showContent('single8')">8. Write a program in PHP to print the triangle format given below:</a></li>
+        <li><a href="#" onclick="showContent('single9')">9. Write a program in PHP to print the triangle format given below:</a></li>
+        <li><a href="#" onclick="showContent('single10')">10. Write a program in PHP to print the triangle format given below:</a></li>
+        <li><a href="#" onclick="showContent('single11')">11. Write a program in PHP to print the triangle format given below:</a></li>
+        <li><a href="#" onclick="showContent('single12')">12. Write a program in PHP to print the star triangle format given below:</a></li>
+</ul>
+</div>
+
+<div class="query-section" id="table-of-contents3">
+    <h3>Functions:</h3>
+    <ul style="line-height: 1.8; list-style-type: none; padding-left: 0;">
+        <li><a href="#" onclick="showContent('multi1')">1. Write a program in PHP to find the cube of a number using function</a></li>
+        <li><a href="#" onclick="showContent('multi2')">2. Write a program in PHP to find the sum and difference of two numbers using function.</a></li>
+        <li><a href="#" onclick="showContent('multi3')">3. Write a program in PHP to check whether a given number is palindrome or not using function.</a></li>
+        <li><a href="#" onclick="showContent('multi4')">4. Write a program in PHP to find the sum of first 10 natural numbers using function.
+</a></li>
+        <li><a href="#" onclick="showContent('multi5')">5. Write a program in PHP to print first five natural numbers using recursive function.</a></li>
+        <li><a href="#" onclick="showContent('multi6')">6. Write PHP program to find the factorial of a given number using recursive function.</a></li>
+        <li><a href="#" onclick="showContent('multi7')">7. Write a program in PHP to display the first 12 numbers of a Fibonacci series using recursive function.</a></li>
+</ul>
+</div>
+
+<div class="query-section" id="table-of-contents4">
+    <h3>Strings:</h3>
+    <ul style="line-height: 1.8; list-style-type: none; padding-left: 0;">
+        <li><a href="#" onclick="showContent('s1')">1. Write a program in PHP to count the total number of characters in a given string.</a></li>
+        <li><a href="#" onclick="showContent('s2')">2. Write a program in PHP to count the total number of characters in a given string except blank spaces.</a></li>
+        <li><a href="#" onclick="showContent('s3')">3. Write a program in PHP to reverse the given string without using strrev() function.</a></li>
+        <li><a href="#" onclick="showContent('s4')">4. Write a program in PHP to count the total number of vowels in a string</a></li>
+        <li><a href="#" onclick="showContent('s5')">5. Write a program in PHP to remove all the white spaces from a string.</a></li>
+        <li><a href="#" onclick="showContent('s6')">6. Write a program in PHP to replace lower-case characters of a given string with upper-case and vice versa.</a></li>
+        <li><a href="#" onclick="showContent('s7')">7. Write a program in PHP to determine whether a given string is Palindrome or not.</a></li>
+</ul>
+</div>
+
+<div class="query-section" id="table-of-contents5">
+    <h3>Arrays:</h3>
+    <ul style="line-height: 1.8; list-style-type: none; padding-left: 0;">
+        <li><a href="#" onclick="showContent('f1')">1. Write a program in PHP to print each element of an array using foreach() loop.</a></li>
+        <li><a href="#" onclick="showContent('f2')">2. Write a program in PHP to count the number of elements present in an array.</a></li>
+        <li><a href="#" onclick="showContent('f3')">3. Write a program in PHP to find the maximum and the minimum in an array.</a></li>
+        <li><a href="#" onclick="showContent('f4')">4. Write a program in PHP to print the elements of an array in reverse order.</a></li>
+        <li><a href="#" onclick="showContent('f5')">5. Write a program in PHP to find the sum of elements in a given array.</a></li>
+        <li><a href="#" onclick="showContent('f6')">6. Write a program in PHP to sort the elements of an array in ascending order.</a></li>
+        <li><a href="#" onclick="showContent('f7')">7. Write a program in PHP to sort the elements of an array in descending order.</a></li>
+        <li><a href="#" onclick="showContent('f8')">8. Write a program in PHP to sort array elements by using inbuilt sort() function.</a></li>
+        <li><a href="#" onclick="showContent('f9')">9. Write a program in PHP to join the array elements into a string using inbuilt join() function.</a></li>
+        <li><a href="#" onclick="showContent('f10')">10. Write a program in PHP to copy all the elements of one array into another array.</a></li>
+        <li><a href="#" onclick="showContent('f11')">11. Write a program in PHP to print the duplicate elements of an array.</a></li>
+        <li><a href="#" onclick="showContent('f12')">12. Write a program in PHP to create a Chessboard.</a></li>
+</ul>
+</div>
+
+<div class="query-section" id="table-of-contents6">
+    <h3>Form Handling:</h3>
+    <ul style="line-height: 1.8; list-style-type: none; padding-left: 0;">
+        <li><a href="#" onclick="showContent('o1')">1. Write a program in PHP to accept the user name and display the name through PHP echo statement.</a></li>
+        <li><a href="#" onclick="showContent('o2')">2. Write a program using form in PHP to add two numbers entered by user.</a></li>
+        <li><a href="#" onclick="showContent('o3')">3. Write a program using form in PHP to find the area of rectangle.</a></li>
+</ul>
+</div>
+
+<div class="query-section" id="table-of-contents7">
+    <h3>File Handling:</h3>
+    <ul style="line-height: 1.8; list-style-type: none; padding-left: 0;">
+        <li><a href="#" onclick="showContent('i1')">1. Write a program in PHP to create a new file.</a></li>
+        <li><a href="#" onclick="showContent('i2')">2. Write a program in PHP to write and read the content into/from a file.</a></li>
+</ul>
+</div> 
+
+<div class="query-section" id="table-of-contents8">
+    <h3>Session and Cookies:</h3>
+    <ul style="line-height: 1.8; list-style-type: none; padding-left: 0;">
+        <li><a href="#" onclick="showContent('sc1')">1. Write a program in PHP to create two cookies name and age and will expire after one hour.</a></li>
+        <li><a href="#" onclick="showContent('sc2')">2. Write a program in PHP to create a session.</a></li>
+</ul>
+</div> 
+
+
+
+ <div class="query-section" id="1">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents1')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to subtract two numbers
+$num1 = 25;
+$num2 = 10;
+$sub = $num1 - $num2;
+echo "Subtraction of Two Numbers";
+echo "First number = $num1 <br>";
+echo "Second number = $num2 <br>";
+echo "Result ( $num1 - $num2 ) = $sub";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Subtraction of Two Numbers
+First number = 25
+Second number = 10
+Result ( 25 - 10 ) = 15
+  </pre>
+</div>
+
+  <div class="query-section" id="2">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents1')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to find the area of a rectangle
+$length = 10;
+$width = 5;
+$area = $length * $width;
+echo "Area of Rectangle";
+echo "Length = $length <br>";
+echo "Width = $width <br>";
+echo "Area = $area";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Area of Rectangle
+Length = 10
+Width = 5
+Area = 50
+  </pre>
+</div>
+
+  <div class="query-section" id="3">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents1')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to compute Simple Interest
+$principal = 5000;   // Principal amount
+$rate = 5;           // Rate of interest
+$time = 2;           // Time in years
+$si = ($principal * $rate * $time) / 100;
+echo "Simple Interest Calculation";
+echo "Principal = $principal <br>";
+echo "Rate = $rate% <br>";
+echo "Time = $time years <br>";
+echo "Simple Interest = $si";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Simple Interest Calculation
+Principal = 5000
+Rate = 5%
+Time = 2 years
+Simple Interest = 500
+  </pre>
+</div>
+
+  <div class="query-section" id="4">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents1')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to convert Celsius to Fahrenheit
+$celsius = 25;  // Temperature in Celsius
+$fahrenheit = ($celsius * 9/5) + 32;
+echo "Temperature Conversion";
+echo "Temperature in Celsius = $celsius &deg;C<br>";
+echo "Temperature in Fahrenheit = $fahrenheit &deg;F";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Temperature Conversion
+Temperature in Celsius = 25 °C
+Temperature in Fahrenheit = 77 °F
+  </pre>
+</div>
+
+  <div class="query-section" id="5">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents1')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to convert days into years
+$days = 730; // Number of days
+$years = $days / 365; // Assuming 1 year = 365 days
+echo "Convert Days into Years";
+echo "Number of days = $days <br>";
+echo "Equivalent in years = $years";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Convert Days into Years
+Number of days = 730
+Equivalent in years = 2
+  </pre>
+</div>
+
+  <div class="query-section" id="6">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents1')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to swap two numbers without using a third variable
+$num1 = 10;
+$num2 = 20;
+echo "Before Swapping";
+echo "num1 = $num1 <br>";
+echo "num2 = $num2 <br>";
+// Swapping without third variable
+$num1 = $num1 + $num2;
+$num2 = $num1 - $num2;
+$num1 = $num1 - $num2;
+echo "After Swapping";
+echo "num1 = $num1 <br>";
+echo "num2 = $num2 <br>";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Before Swapping
+num1 = 10
+num2 = 20
+
+After Swapping
+num1 = 20
+num2 = 10
+  </pre>
+</div>
+
+  <div class="query-section" id="7">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents1')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to check whether a number is even or odd
+$number = 15;
+echo "Check Even or Odd";
+echo "Number = $number <br>";
+if ($number % 2 == 0) {
+    echo "The number $number is Even.";
+} else {
+    echo "The number $number is Odd.";
+}
+?>
+ </pre>
+    <h4>Output:</h4>
+  <pre>
+Check Even or Odd
+Number = 15
+The number 15 is Odd.
+  </pre>
+</div>
+
+  <div class="query-section" id="8">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents1')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to find the biggest of three numbers
+$num1 = 25;
+$num2 = 40;
+$num3 = 15;
+echo "Find the Biggest of Three Numbers";
+echo "Number 1 = $num1 <br>";
+echo "Number 2 = $num2 <br>";
+echo "Number 3 = $num3 <br>";
+// Find the biggest number
+if ($num1 >= $num2 && $num1 >= $num3) {
+    $biggest = $num1;
+} elseif ($num2 >= $num1 && $num2 >= $num3) {
+    $biggest = $num2;
+} else {
+    $biggest = $num3;
+}
+echo "The biggest number is: $biggest";
+?
+ </pre>
+    <h4>Output:</h4>
+  <pre>
+Find the Biggest of Three Numbers
+Number 1 = 25
+Number 2 = 40
+Number 3 = 15
+The biggest number is: 40
+  </pre>
+</div>
+
+  <div class="query-section" id="9">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents1')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to find the smallest of three numbers
+$num1 = 25;
+$num2 = 40;
+$num3 = 15;
+echo "Find the Smallest of Three Numbers";
+echo "Number 1 = $num1 <br>";
+echo "Number 2 = $num2 <br>";
+echo "Number 3 = $num3 <br>";
+// Find the smallest number
+if ($num1 <= $num2 && $num1 <= $num3) {
+    $smallest = $num1;
+} elseif ($num2 <= $num1 && $num2 <= $num3) {
+    $smallest = $num2;
+} else {
+    $smallest = $num3;
+}
+echo "The smallest number is: $smallest";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Find the Smallest of Three Numbers
+Number 1 = 25
+Number 2 = 40
+Number 3 = 15
+The smallest number is: 15
+  </pre>
+</div>
+
+  <div class="query-section" id="10">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents1')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to find the sum of digits of a number
+$number = 12345;
+$sum = 0;
+$temp = $number;
+while ($temp > 0) {
+    $digit = $temp % 10;  // Get the last digit
+    $sum += $digit;        // Add digit to sum
+    $temp = (int)($temp / 10);  // Remove last digit
+}
+echo "Sum of Digits";
+echo "Number = $number <br>";
+echo "Sum of its digits = $sum";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Sum of Digits
+Number = 12345
+Sum of its digits = 15
+  </pre>
+</div>
+
+  <div class="query-section" id="single1">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents2')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to list the first 15 prime numbers
+echo "First 15 Prime Numbers";
+$count = 0;
+$num = 2; // Start checking from 2
+while ($count < 15) {
+    $isPrime = true;
+    // Check if num is prime
+    for ($i = 2; $i <= sqrt($num); $i++) {
+        if ($num % $i == 0) {
+            $isPrime = false;
+            break;
+        }
+    }
+    if ($isPrime) {
+        echo $num . " ";
+        $count++;
+    }
+    $num++;
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+First 15 Prime Numbers
+2 3 5 7 11 13 17 19 23 29 31 37 41 43 47
+  </pre>
+</div>
+
+  <div class="query-section" id="single2">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents2')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to print the multiplication table of a given number
+$number = 7; // Number for which table is required
+echo "Multiplication Table of $number";
+for ($i = 1; $i <= 10; $i++) {
+    $result = $number * $i;
+    echo "$number * $i = $result <br>";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Multiplication Table of 7
+7 * 1 = 7
+7 * 2 = 14
+7 * 3 = 21
+7 * 4 = 28
+7 * 5 = 35
+7 * 6 = 42
+7 * 7 = 49
+7 * 8 = 56
+7 * 9 = 63
+7 * 10 = 70
+  </pre>
+</div>
+
+
+  <div class="query-section" id="single3">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents2')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to generate ten random numbers between 10 and 100
+echo "Ten Random Numbers between 10 and 100";
+for ($i = 1; $i <= 10; $i++) {
+    $randomNumber = rand(10, 100);
+    echo "Random Number $i: $randomNumber <br>";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Ten Random Numbers between 10 and 100
+Random Number 1: 57
+Random Number 2: 23
+Random Number 3: 88
+Random Number 4: 45
+Random Number 5: 76
+Random Number 6: 12
+Random Number 7: 91
+Random Number 8: 34
+Random Number 9: 68
+Random Number 10: 100
+  </pre>
+</div>
+
+  <div class="query-section" id="single4">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents2')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to find the factorial of a number
+$number = 5; // Number for which factorial is to be calculated
+$factorial = 1;
+for ($i = 1; $i <= $number; $i++) {
+    $factorial *= $i;
+}
+echo "Factorial Calculation";
+echo "Number = $number <br>";
+echo "Factorial = $factorial";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Factorial Calculation
+Number = 5
+Factorial = 120
+  </pre>
+</div>
+
+  <div class="query-section" id="single5">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents2')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to print the first 12 numbers of Fibonacci series
+$n = 12; // Number of terms
+$first = 0;
+$second = 1;
+echo "First 12 Numbers of Fibonacci Series";
+echo "$first, $second";
+for ($i = 3; $i <= $n; $i++) {
+    $next = $first + $second;
+    echo ", $next";
+    $first = $second;
+    $second = $next;
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+First 12 Numbers of Fibonacci Series
+0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89
+  </pre>
+</div>
+
+  <div class="query-section" id="single6">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents2')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to check whether a number is an Armstrong number
+$number = 153; // Number to check
+$sum = 0;
+$temp = $number;
+$digits = strlen((string)$number);
+while ($temp > 0) {
+    $digit = $temp % 10;
+    $sum += pow($digit, $digits);
+    $temp = (int)($temp / 10);
+}
+echo "Armstrong Number Check";
+echo "Number = $number <br>";
+if ($sum == $number) {
+   echo "$number is an Armstrong number.";
+} else {
+    echo "$number is not an Armstrong number.";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Armstrong Number Check
+Number = 153
+153 is an Armstrong number.
+  </pre>
+</div>
+
+  <div class="query-section" id="single7">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents2')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to print the given alphabet triangle
+$rows = 5; // Number of rows
+$char = 'A';
+echo "Alphabet Triangle";
+for ($i = $rows; $i >= 1; $i--) {
+    // Print the character $char, $i times
+    for ($j = 1; $j <= $i; $j++) {
+        echo $char;
+    }   
+    echo "<br>";
+    $char++; // Move to next alphabet
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+AAAAA
+BBBB
+CCC
+DD
+E
+  </pre>
+</div>
+
+  <div class="query-section" id="single8">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents2')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to print the numeric triangle
+$rows = 5; // Number of rows
+echo "Number Triangle";
+for ($i = 1; $i <= $rows; $i++) {
+    for ($j = 1; $j <= $i; $j++) {
+        echo $j;
+    }
+    echo "<br>";
+}
+?>
+ </pre>
+    <h4>Output:</h4>
+  <pre>
+1
+12
+123
+1234
+12345
+  </pre>
+</div>
+
+  <div class="query-section" id="single9">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents2')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to print triangle of 1's
+$rows = 5; // Number of rows
+echo "Triangle of 1's";
+for ($i = 1; $i <= $rows; $i++) {
+    for ($j = 1; $j <= $i; $j++) {
+        echo "1";
+    }
+    echo "<br>";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+1
+11
+111
+1111
+11111
+  </pre>
+</div>
+
+  <div class="query-section" id="single10">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents2')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to print reverse numeric triangle
+$rows = 5; // Number of rows
+echo "Reverse Number Triangle";
+for ($i = $rows; $i >= 1; $i--) {
+    for ($j = $i; $j >= 1; $j--) {
+        echo $j;
+    }
+    echo "<br>";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+54321
+4321
+321
+21
+1
+  </pre>
+</div>
+
+  <div class="query-section" id="single11">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents2')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to print decreasing number triangle
+$rows = 5; // Number of rows
+echo "Decreasing Number Triangle";
+for ($i = $rows; $i >= 1; $i--) {
+    for ($j = 1; $j <= $i; $j++) {
+        echo $i;
+    }
+    echo "<br>";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+55555
+4444
+333
+22
+1
+  </pre>
+</div>
+
+  <div class="query-section" id="single12">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents2')">Back</button>
+  </div>
+  <pre>
+?php
+// Program to print a star triangle (pyramid-like)
+$rows = 5; // Maximum number of stars in the middle row
+echo "Star Triangle";
+// Increasing part
+for ($i = 1; $i <= $rows; $i++) {
+    for ($j = 1; $j <= $i; $j++) {
+        echo "*";
+    }
+    echo "<br>";
+}
+// Decreasing part
+for ($i = $rows - 1; $i >= 1; $i--) {
+    for ($j = 1; $j <= $i; $j++) {
+        echo "*";
+    }
+    echo "<br>";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+*
+**
+***
+****
+*****
+****
+***
+**
+*
+  </pre>
+</div>
+
+
+
+  <div class="query-section" id="multi1">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents3')">Back</button>
+  </div>
+  <pre>
+?php
+// Function to calculate cube of a number
+function cube($num) {
+    return $num * $num * $num;
+}
+// Number to find cube
+$number = 5;
+$result = cube($number);
+echo "Cube of a Number";
+echo "Number = $number <br>";
+echo "Cube = $result";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Cube of a Number
+Number = 5
+Cube = 125
+  </pre>
+</div>
+
+  <div class="query-section" id="multi2">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents3')">Back</button>
+  </div>
+  <pre>
+?php
+// Function to calculate sum
+function sum($a, $b) {
+    return $a + $b;
+}
+// Function to calculate difference
+function difference($a, $b) {
+    return $a - $b;
+}
+// Two numbers
+$num1 = 15;
+$num2 = 7;
+// Calculate sum and difference
+$sumResult = sum($num1, $num2);
+$diffResult = difference($num1, $num2);
+echo "First Number = $num1 <br>";
+echo "Second Number = $num2 <br>";
+echo "Sum = $sumResult <br>";
+echo "Difference = $diffResult";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+First Number = 15
+Second Number = 7
+Sum = 22
+Difference = 8
+  </pre>
+</div>
+
+  <div class="query-section" id="multi3">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents3')">Back</button>
+  </div>
+  <pre>
+?php
+// Function to check palindrome
+function isPalindrome($num) {
+    $original = $num;
+    $reverse = 0;
+    while ($num > 0) {
+        $digit = $num % 10;
+        $reverse = $reverse * 10 + $digit;
+        $num = (int)($num / 10);
+    }
+    return $original == $reverse;
+}
+// Number to check
+$number = 121;
+if (isPalindrome($number)) {
+    echo "Number $number is a palindrome.";
+} else {
+    echo "Number $number is not a palindrome.";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Number 121 is a palindrome.
+  </pre>
+</div>
+
+  <div class="query-section" id="multi4">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents3')">Back</button>
+  </div>
+  <pre>
+?php
+// Function to calculate sum of first n natural numbers
+function sumNaturalNumbers($n) {
+    $sum = 0;
+    for ($i = 1; $i <= $n; $i++) {
+        $sum += $i;
+    }
+    return $sum;
+}
+// Calculate sum of first 10 natural numbers
+$sum = sumNaturalNumbers(10);
+echo "The sum of the first 10 natural numbers is: $sum";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+The sum of the first 10 natural numbers is: 55
+  </pre>
+</div>
+
+  <div class="query-section" id="multi5">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents3')">Back</button>
+  </div>
+  <pre>
+?php
+// Recursive function to print natural numbers
+function printNumbers($n, $limit) {
+    if ($n > $limit) {
+        return;
+    }
+    echo $n . " ";
+    printNumbers($n + 1, $limit);
+}
+// Print first 5 natural numbers
+echo "First 5 natural numbers: ";
+printNumbers(1, 5);
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+First 5 natural numbers: 1 2 3 4 5
+  </pre>
+</div>
+
+  <div class="query-section" id="multi6">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents3')">Back</button>
+  </div>
+ <pre>
+?php
+// Recursive function to calculate factorial
+function factorial($n) {
+    if ($n <= 1) {
+        return 1;
+    } else {
+        return $n * factorial($n - 1);
+    }
+}
+// Number to calculate factorial
+$number = 5;
+$result = factorial($number);
+echo "Number = $number <br>";
+echo "Factorial = $result";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Number = 5
+Factorial = 120
+  </pre>
+</div>
+
+  <div class="query-section" id="multi7">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents3')">Back</button>
+  </div>
+  <pre>
+?php
+// Recursive function to get Fibonacci number at position n
+function fibonacci($n) {
+    if ($n == 0) {
+        return 0;
+    } elseif ($n == 1) {
+        return 1;
+    } else {
+        return fibonacci($n - 1) + fibonacci($n - 2);
+    }
+}
+// Display first 12 Fibonacci numbers
+$terms = 12;
+echo "First 12 numbers of Fibonacci series: ";
+for ($i = 0; $i < $terms; $i++) {
+    echo fibonacci($i) . " ";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+First 12 numbers of Fibonacci series: 0 1 1 2 3 5 8 13 21 34 55 89
+  </pre>
+</div>
+
+  <div class="query-section" id="s1">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents4')">Back</button>
+  </div>
+  <pre>
+?php
+// Given string
+$string = "Hello, World!";
+// Count total characters
+$totalChars = strlen($string);
+echo "Given string: \"$string\" <br>";
+echo "Total number of characters: $totalChars";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Given string: "Hello, World!"
+Total number of characters: 13
+  </pre>
+</div>
+
+  <div class="query-section" id="s2">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents4')">Back</button>
+  </div>
+  <pre>
+?php
+// Given string
+$string = "Hello World from PHP"
+// Remove spaces from the string
+$stringWithoutSpaces = str_replace(" ", "", $string);
+// Count total characters excluding spaces
+$totalChars = strlen($stringWithoutSpaces);
+echo "Given string: \"$string\" <br>";
+echo "Total number of characters (excluding spaces): $totalChars";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Given string: "Hello World from PHP"
+Total number of characters (excluding spaces): 17
+  </pre>
+</div>
+
+  <div class="query-section" id="s3">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents4')">Back</button>
+  </div>
+  <pre>
+?php
+// Given string
+$string = "Hello PHP";
+// Initialize reversed string
+$reversed = "";
+// Find length of the string
+$length = strlen($string);
+// Loop from end to start
+for ($i = $length - 1; $i >= 0; $i--) {
+    $reversed .= $string[$i];
+}
+echo "Original string: \"$string\" <br>";
+echo "Reversed string: \"$reversed\"";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Original string: "Hello PHP"
+Reversed string: "PHP olleH"
+  </pre>
+</div>
+
+  <div class="query-section" id="s4">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents4')">Back</button>
+  </div>
+  <pre>
+?php
+// Given string
+$string = "Hello PHP World";
+// Convert string to lowercase for uniform comparison
+$lowercaseString = strtolower($string);
+// Initialize vowel count
+$vowelCount = 0;
+// Define vowels
+$vowels = ['a', 'e', 'i', 'o', 'u'];
+// Loop through each character
+for ($i = 0; $i < strlen($lowercaseString); $i++) {
+    if (in_array($lowercaseString[$i], $vowels)) {
+        $vowelCount++;
+    }
+}
+echo "Given string: \"$string\" <br>";
+echo "Total number of vowels: $vowelCount";
+?
+ </pre>
+    <h4>Output:</h4>
+  <pre>
+Given string: "Hello PHP World"
+Total number of vowels: 3
+  </pre>
+</div>
+
+  <div class="query-section" id="s5">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents4')">Back</button>
+  </div>
+  <pre>
+?php
+// Given string
+$string = "Hello PHP World";
+// Remove all white spaces
+$stringWithoutSpaces = str_replace(" ", "", $string);
+echo "Original string: \"$string\" <br>";
+echo "String without spaces: \"$stringWithoutSpaces\"";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Original string: "Hello PHP World"
+String without spaces: "HelloPHPWorld"
+  </pre>
+</div>
+
+  <div class="query-section" id="s6">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents4')">Back</button>
+  </div>
+  <pre>
+?php
+// Given string
+$string = "Hello PHP World";
+// Initialize result string
+$swappedString = "";
+// Loop through each character
+for ($i = 0; $i < strlen($string); $i++) {
+    $char = $string[$i];
+    if (ctype_upper($char)) {
+        $swappedString .= strtolower($char);
+    } elseif (ctype_lower($char)) {
+        $swappedString .= strtoupper($char);
+    } else {
+        $swappedString .= $char; // Non-alphabetic characters remain unchanged
+    }
+}
+echo "Original string: \"$string\" <br>";
+echo "Swapped case string: \"$swappedString\"";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Original string: "Hello PHP World"
+Swapped case string: "hELLO php wORLD"
+  </pre>
+</div>
+
+  <div class="query-section" id="s7">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents4')">Back</button>
+  </div>
+  <pre>
+?php
+// Given string
+$string = "madam";
+// Remove spaces and convert to lowercase for uniform comparison
+$processedString = strtolower(str_replace(" ", "", $string));
+// Reverse the string manually
+$reversedString = "";
+for ($i = strlen($processedString) - 1; $i >= 0; $i--) {
+    $reversedString .= $processedString[$i];
+}
+// Check palindrome
+if ($processedString === $reversedString) {
+    echo "The string \"$string\" is a palindrome.";
+} else {
+    echo "The string \"$string\" is not a palindrome.";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+The string "madam" is a palindrome.
+  </pre>
+</div>
+
+  <div class="query-section" id="f1">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents5')">Back</button>
+  </div>
+  <pre>
+?php
+// Define an array
+$fruits = ["Apple", "Banana", "Cherry", "Date", "Elderberry"];
+echo "Array elements:<br>";
+// Use foreach loop to print each element
+foreach ($fruits as $fruit) {
+    echo $fruit . "<br>";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Array elements:
+Apple
+Banana
+Cherry
+Date
+Elderberry
+  </pre>
+</div>
+
+  <div class="query-section" id="f2">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents5')">Back</button>
+  </div>
+  <pre>
+?php
+// Define an array
+$fruits = ["Apple", "Banana", "Cherry", "Date", "Elderberry"];
+// Count the number of elements
+$count = count($fruits);
+echo "Array elements: ";
+print_r($fruits);
+echo "<br>";
+echo "Total number of elements in the array: $count";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Array elements: Array ( [0] => Apple [1] => Banana [2] => Cherry [3] => Date [4] => Elderberry )
+Total number of elements in the array: 5
+  </pre>
+</div>
+
+  <div class="query-section" id="f3">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents5')">Back</button>
+  </div>
+  <pre>
+?php
+// Define an array
+$numbers = [12, 45, 7, 89, 23, 56];
+// Find maximum and minimum
+$maxValue = max($numbers);
+$minValue = min($numbers);
+echo "Array elements: ";
+print_r($numbers);
+echo "<br>";
+echo "Maximum value in the array: $maxValue <br>";
+echo "Minimum value in the array: $minValue";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Array elements: Array ( [0] => 12 [1] => 45 [2] => 7 [3] => 89 [4] => 23 [5] => 56 )
+Maximum value in the array: 89
+Minimum value in the array: 7
+  </pre>
+</div>
+
+  <div class="query-section" id="f4">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents5')">Back</button>
+  </div>
+  <pre>
+?php
+// Define an array
+$fruits = ["Apple", "Banana", "Cherry", "Date", "Elderberry"];
+echo "Original array:<br>";
+print_r($fruits);
+echo "<br><br>Array elements in reverse order:<br>";
+// Print array in reverse order
+for ($i = count($fruits) - 1; $i >= 0; $i--) {
+    echo $fruits[$i] . "<br>";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Original array:
+Array ( [0] => Apple [1] => Banana [2] => Cherry [3] => Date [4] => Elderberry )
+
+Array elements in reverse order:
+Elderberry
+Date
+Cherry
+Banana
+Apple
+  </pre>
+</div>
+
+  <div class="query-section" id="f5">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents5')">Back</button>
+  </div>
+  <pre>
+?php
+// Define an array
+$numbers = [10, 20, 30, 40, 50];
+// Calculate sum of elements
+$sum = array_sum($numbers);
+echo "Array elements: ";
+print_r($numbers);
+echo "<br>";
+echo "Sum of elements in the array: $sum";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Array elements: Array ( [0] => 10 [1] => 20 [2] => 30 [3] => 40 [4] => 50 )
+Sum of elements in the array: 150
+  </pre>
+</div>
+
+  <div class="query-section" id="f6">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents5')">Back</button>
+  </div>
+  <pre>
+?php
+// Define an array
+$numbers = [45, 12, 78, 34, 23, 56];
+// Display original array
+echo "Original array: ";
+print_r($numbers);
+echo "<br>";
+// Sort array in ascending order
+sort($numbers);
+echo "Array in ascending order: ";
+print_r($numbers);
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Original array: Array ( [0] => 45 [1] => 12 [2] => 78 [3] => 34 [4] => 23 [5] => 56 )
+Array in ascending order: Array ( [0] => 12 [1] => 23 [2] => 34 [3] => 45 [4] => 56 [5] => 78 )
+  </pre>
+</div>
+
+  <div class="query-section" id="f7">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents5')">Back</button>
+  </div>
+  <pre>
+?php
+// Define an array
+$numbers = [45, 12, 78, 34, 23, 56];
+// Display original array
+echo "Original array: ";
+print_r($numbers);
+echo "<br>";
+// Sort array in descending order
+rsort($numbers);
+echo "Array in descending order: ";
+print_r($numbers);
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Original array: Array ( [0] => 45 [1] => 12 [2] => 78 [3] => 34 [4] => 23 [5] => 56 )
+Array in descending order: Array ( [0] => 78 [1] => 56 [2] => 45 [3] => 34 [4] => 23 [5] => 12 )
+  </pre>
+</div>
+
+  <div class="query-section" id="f8">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents5')">Back</button>
+  </div>
+  <pre>
+?php
+// Define an array
+$numbers = [34, 12, 56, 78, 23, 45];
+// Display original array
+echo "Original array: ";
+print_r($numbers);
+echo "<br>";
+// Sort array using inbuilt sort() function (ascending order)
+sort($numbers);
+echo "Array after sorting in ascending order: ";
+print_r($numbers);
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Original array: Array ( [0] => 34 [1] => 12 [2] => 56 [3] => 78 [4] => 23 [5] => 45 )
+Array after sorting in ascending order: Array ( [0] => 12 [1] => 23 [2] => 34 [3] => 45 [4] => 56 [5] => 78 )
+  </pre>
+</div>
+
+  <div class="query-section" id="f9">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents5')">Back</button>
+  </div>
+  <pre>
+?php
+// Define an array
+$fruits = ["Apple", "Banana", "Cherry", "Date"];
+// Join array elements into a string using join()
+$joinedString = join(", ", $fruits);
+echo "Array elements: ";
+print_r($fruits);
+echo "<br>";
+echo "Joined string: $joinedString";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Array elements: Array ( [0] => Apple [1] => Banana [2] => Cherry [3] => Date )
+Joined string: Apple, Banana, Cherry, Date
+  </pre>
+</div>
+
+  <div class="query-section" id="f10">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents5')">Back</button>
+  </div>
+  <pre>
+?php
+// Original array
+$fruits = ["Apple", "Banana", "Cherry", "Date"];
+// Copy elements into another array
+$copiedFruits = $fruits;
+echo "Original array: ";
+print_r($fruits);
+echo "<br>";
+echo "Copied array: ";
+print_r($copiedFruits);
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Original array: Array ( [0] => Apple [1] => Banana [2] => Cherry [3] => Date )
+Copied array: Array ( [0] => Apple [1] => Banana [2] => Cherry [3] => Date )
+  </pre>
+</div>
+
+
+  <div class="query-section" id="f11">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents5')">Back</button>
+  </div>
+  <pre>
+?php
+// Define an array with some duplicate elements
+$numbers = [1, 2, 3, 4, 2, 5, 3, 6, 1];
+// Array to store duplicates
+$duplicates = [];
+// Count frequency of each element
+$counts = array_count_values($numbers);
+// Check for duplicates
+foreach ($counts as $number => $count) {
+    if ($count > 1) {
+        $duplicates[] = $number;
+    }
+}
+echo "Original array: ";
+print_r($numbers);
+echo "<br>";
+if (!empty($duplicates)) {
+    echo "Duplicate elements: ";
+    print_r($duplicates);
+} else {
+    echo "No duplicate elements found.";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Original array: Array ( [0] => 1 [1] => 2 [2] => 3 [3] => 4 [4] => 2 [5] => 5 [6] => 3 [7] => 6 [8] => 1 )
+Duplicate elements: Array ( [0] => 1 [1] => 2 [2] => 3 )
+  </pre>
+</div>
+
+  <div class="query-section" id="f12">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents5')">Back</button>
+  </div>
+  <pre>
+table 
+    border-collapse: collapse;
+
+td 
+    width: 50px;
+    height: 50px;
+    text-align: center;
+
+.black 
+    background-color: black;
+
+.white 
+    background-color: white;
+
+?php
+echo "table";
+for ($row = 1; $row <= 8; $row++) {
+    echo "tr";
+    for ($col = 1; $col <= 8; $col++) {
+        // Determine color
+        if (($row + $col) % 2 == 0) {
+            echo "td class='white' td";
+        } else {
+            echo "td class='black' td";
+        }
+    }
+    echo "tr";
+}
+echo "table";
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+The output will be 8*8 table
+  </pre>
+</div>
+
+
+  <div class="query-section" id="o1">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents6')">Back</button>
+  </div>
+  <pre>
+?php
+// Check if 'name' parameter is set in URL
+if (isset($_GET['name'])) {
+    $name = $_GET['name'];
+    echo "Hello, " . htmlspecialchars($name) . "!";
+} else {
+    echo "Please provide your name in the URL, e.g., ?name=John";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Hello, John!
+  </pre>
+</div>
+
+  <div class="query-section" id="o2">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents6')">Back</button>
+  </div>
+  <pre>
+?php
+if (isset($_POST['submit'])) {
+    $num1 = $_POST['num1'];
+    $num2 = $_POST['num2'];
+    $sum = $num1 + $num2;
+    echo "First Number: $num1 <br>";
+    echo "Second Number: $num2 <br>";
+    echo "Sum = $sum <br>";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+First Number: 5
+Second Number: 7
+Sum = 12
+  </pre>
+</div>
+
+  <div class="query-section" id="o3">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents6')">Back</button>
+  </div>
+  <pre>
+?php
+if (isset($_POST['submit'])) {
+    $length = $_POST['length'];
+    $width = $_POST['width'];
+    $area = $length * $width;
+
+    echo "Length = $length <br>";
+    echo "Width = $width <br>";
+    echo "Area of Rectangle = $area";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Length = 5
+Width = 3
+Area of Rectangle = 15
+  </pre>
+</div>
+
+ <div class="query-section" id="i1">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents7')">Back</button>
+  </div>
+  <pre>
+?php
+$filename = "newfile.txt";
+// Create a new file
+$file = fopen($filename, "w"); // "w" mode creates the file if it doesn't exist
+if ($file) {
+    echo "File '$filename' has been created successfully.";
+    fclose($file); // Close the file
+} else {
+    echo "Failed to create the file.";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+File 'newfile.txt' has been created successfully.
+  </pre>
+</div>
+
+ <div class="query-section" id="i2">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents7')">Back</button>
+  </div>
+  <pre>
+?php
+$filename = "sample.txt";
+$content = "Hello! This is a sample content written to the file.";
+// Write content to the file
+$file = fopen($filename, "w");
+if ($file) {
+    fwrite($file, $content);
+    fclose($file);
+    echo "Content written to '$filename' successfully.<br>";
+} else {
+    echo "Failed to write to the file.<br>";
+}
+// Read content from the file
+$file = fopen($filename, "r");
+if ($file) {
+    $readContent = fread($file, filesize($filename));
+    fclose($file);
+    echo "Content read from '$filename':<br>";
+    echo $readContent;
+} else {
+    echo "Failed to read the file.";
+}
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Content written to 'sample.txt' successfully.
+Content read from 'sample.txt':
+Hello! This is a sample content written to the file.
+  </pre>
+</div>
+
+
+ <div class="query-section" id="sc1">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents8')">Back</button>
+  </div>
+  <pre>
+?php
+setcookie("name","raman",time()+3600,"/","",0);
+setcookie("age","35",time()+3600,"/","",0);
+echo "set cookies"
+?>
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+set cookies
+  </pre>
+</div>
+
+
+ <div class="query-section" id="sc2">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h4>Code:</h4>
+    <button class="back-btn" onclick="showContent('table-of-contents8')">Back</button>
+  </div>
+  <pre>
+?php
+// Start the session
+session_start();
+
+// Set session variables
+$_SESSION["username"] = "Vaishali";
+$_SESSION["user_id"] = 101;
+
+echo "Session variables are set.<br>";
+?>
+
+  </pre>
+    <h4>Output:</h4>
+  <pre>
+Session variables are set.
+  </pre>
+</div>
+
+        </div>
+    </div>
+
+    <div class="footer-container">
+        <footer>
+            <p>Created by Vaishali Bansal | BCA 5 Sem. | Roll No: 4067/23</p>
+        </footer>
+    </div>
+</body>
+</html>
